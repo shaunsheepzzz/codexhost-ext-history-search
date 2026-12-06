@@ -1,0 +1,135 @@
+{
+  "manifestVersion": 2,
+  "id": "history-search",
+  "name": {
+    "en": "History Search",
+    "zh-CN": "全平台历史搜索"
+  },
+  "version": "1.3.0",
+  "description": {
+    "en": "Full-text local conversation search across Codex, Antigravity, CodeBuddy, and Claude Code with a draggable floating widget, standalone page, and one-click in-place thread jumping.",
+    "zh-CN": "跨 Codex、Antigravity、CodeBuddy 与 Claude Code 的本机全文会话搜索，提供可拖动悬浮球弹出搜索、独立页面与一键原地跳转继续对话。"
+  },
+  "details": {
+    "en": "### Highlights\n\n- **Floating draggable search widget**: Appears directly on Desktop and Web windows with a one-click edge-tuck button (`›`/`‹`). Drag to snap to any edge, click the tucked ear to expand, or press `Alt+Shift+K` (`⌥⇧K`) to pop open instant search without leaving your chat.\n- **Unified full-text search**: Indexes visible user prompts and assistant replies from **Codex** (JSONL & SQLite), **Antigravity** (`.gemini/antigravity-cli`, legacy `antigravity`, and sidecar history), **CodeBuddy**, and **Claude Code** using SQLite FTS5 trigram matching.\n- **In-place thread jump**: Mapped sessions open directly inside your active CodexHost Web or Desktop window via native `navigate.openThread`, even over remote Web access.\n- **Full-width page & Web sidebar tab**: Also available as a full-width page in Web (**Plugins** workspace top tab bar) and Desktop (**Settings → Plugin Pages**), plus a Web right-sidebar tab.\n- **Fast incremental indexing**: Single Host-managed Node backend using `worker_threads` + SHA-256 fingerprint sync and automatic WAL compaction. Zero external dependencies, read-only on all source files.",
+    "zh-CN": "### 核心特性\n\n- **可拖动一键收边悬浮挂件**：Desktop 与 Web 主页面直接显示紧凑悬浮胶囊按钮，支持任意拖动、左右吸附与点右侧 `›`/`‹` 一键贴边收起；点击或按 `Alt+Shift+K`（macOS 为 `⌥⇧K`）原地弹出无遮罩搜索小窗，不遮挡对话。\n- **多平台统一全文检索**：基于内置 SQLite FTS5 trigram 索引 **Codex**（JSONL 与新版 SQLite）、**Antigravity**（自动覆盖 `.gemini/antigravity-cli`、旧目录与历史 sidecar，并清洗 `<USER_REQUEST>` 包装标签）、**CodeBuddy** 与 **Claude Code** 的可见问答内容。\n- **站内无刷新一键跳转**：点击命中会话通过宿主原生 `navigate.openThread` 在当前 Desktop / Web 窗口原地打开，无需新开标签页，远程访问 Web 端同样可用。\n- **独立全屏页 + Web 右侧栏**：同时提供跨端独立管理页（Web 在「插件」主工作区顶部切页栏打开，Desktop 在「设置 → 插件页面」打开）与 Web 右侧栏标签页。\n- **单实例增量索引**：由共享 Host 托管唯一 Node 后端，通过 `worker_threads` 后台按会话指纹增量同步并自动收缩 WAL，零第三方依赖、对源数据严格只读。"
+  },
+  "author": "shaunsheepzzz",
+  "repository": "https://github.com/shaunsheepzzz/codexhost-ext-history-search",
+  "categories": ["tools", "workflow"],
+  "icon": "assets/icon.png",
+  "screenshots": [
+    "assets/preview-light.png",
+    "assets/preview-dark.png"
+  ],
+  "settingsSchema": [
+    {
+      "key": "showWidget",
+      "type": "boolean",
+      "label": {
+        "en": "Show Floating Widget",
+        "zh-CN": "显示主窗口悬浮挂件"
+      },
+      "description": {
+        "en": "Display a draggable History Search floating button on Desktop and Web windows.",
+        "zh-CN": "在 Desktop 与 Web 主页面显示可拖动、可贴边收起的悬浮搜索按钮。"
+      },
+      "default": true
+    },
+    {
+      "key": "enableCodex",
+      "type": "boolean",
+      "label": {
+        "en": "Index Codex sessions",
+        "zh-CN": "索引 Codex 会话"
+      },
+      "description": {
+        "en": "Read ~/.codex sessions and SQLite history (read-only).",
+        "zh-CN": "只读扫描 ~/.codex 下的 JSONL 与 SQLite 历史记录。"
+      },
+      "default": true
+    },
+    {
+      "key": "enableAntigravity",
+      "type": "boolean",
+      "label": {
+        "en": "Index Antigravity sessions",
+        "zh-CN": "索引 Antigravity 会话"
+      },
+      "description": {
+        "en": "Read ~/.gemini/antigravity-cli, legacy directories, and CodexHost sidecars.",
+        "zh-CN": "只读扫描 ~/.gemini/antigravity-cli、旧目录及历史 sidecar。"
+      },
+      "default": true
+    },
+    {
+      "key": "enableCodebuddy",
+      "type": "boolean",
+      "label": {
+        "en": "Index CodeBuddy sessions",
+        "zh-CN": "索引 CodeBuddy 会话"
+      },
+      "description": {
+        "en": "Read ~/.codebuddy/projects conversation logs.",
+        "zh-CN": "只读扫描 ~/.codebuddy/projects 下的会话记录。"
+      },
+      "default": true
+    },
+    {
+      "key": "enableClaudeCode",
+      "type": "boolean",
+      "label": {
+        "en": "Index Claude Code sessions",
+        "zh-CN": "索引 Claude Code 会话"
+      },
+      "description": {
+        "en": "Read ~/.claude/projects visible conversation logs.",
+        "zh-CN": "只读扫描 ~/.claude/projects 下的可见对话记录。"
+      },
+      "default": true
+    },
+    {
+      "key": "autoRefreshMinutes",
+      "type": "number",
+      "label": {
+        "en": "Auto-refresh interval (minutes)",
+        "zh-CN": "自动刷新间隔（分钟）"
+      },
+      "description": {
+        "en": "Reindex in the background when searching after this many minutes. Set to 0 for manual reindex only.",
+        "zh-CN": "搜索时若索引超过该分钟数则在后台自动增量刷新；设为 0 则仅手动刷新。"
+      },
+      "min": 0,
+      "max": 1440,
+      "step": 1,
+      "default": 10
+    }
+  ],
+  "page": {
+    "apiVersion": 1,
+    "entry": "page/index.mjs",
+    "style": "page/style.css",
+    "title": {
+      "en": "History Search",
+      "zh-CN": "全平台历史搜索"
+    }
+  },
+  "widget": {
+    "apiVersion": 1,
+    "entry": "widget/index.mjs",
+    "style": "widget/style.css"
+  },
+  "web": {
+    "apiVersion": 1,
+    "entry": "web/index.mjs",
+    "style": "web/style.css"
+  },
+  "desktop": {
+    "apiVersion": 1,
+    "script": "desktop/index.js"
+  },
+  "backend": {
+    "apiVersion": 1,
+    "entry": "backend/index.mjs"
+  }
+}

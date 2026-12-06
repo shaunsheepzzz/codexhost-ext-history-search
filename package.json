@@ -1,0 +1,14 @@
+{
+  "name": "codexhost-ext-history-search",
+  "version": "1.3.0",
+  "private": true,
+  "type": "module",
+  "description": "Unified CodexHost v2 extension for full-text local history search across Codex, Antigravity, CodeBuddy, and Claude Code.",
+  "scripts": {
+    "test": "node --test test/*.test.mjs",
+    "pack": "node scripts/pack.mjs"
+  },
+  "engines": {
+    "node": ">=22.5.0"
+  }
+}

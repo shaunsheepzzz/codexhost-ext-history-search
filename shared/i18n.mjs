@@ -1,0 +1,81 @@
+const MESSAGES = {
+  "zh-CN": {
+    eyebrow: "LOCAL CONVERSATION INDEX",
+    title: "全平台历史搜索",
+    subtitle: "统一检索 Codex、Antigravity、CodeBuddy 与 Claude Code 对话，一键原地跳转继续。",
+    searchPlaceholder: "搜索问题、错误信息、SQL、文件名…",
+    reindex: "重新索引",
+    indexing: "索引中…",
+    loadingStatus: "正在读取索引…",
+    searching: "正在搜索…",
+    searchFailed: "搜索失败，请重试。",
+    emptyResults: "没有找到匹配内容，可以换一个更短的关键词。",
+    loadMore: "加载更多结果",
+    allSources: "全部",
+    openSession: "打开会话",
+    openInHost: "原地打开会话",
+    backToResults: "返回结果",
+    copyLink: "复制跳转链接",
+    copyDeepLink: "复制深度链接",
+    copyId: "复制会话 ID",
+    copyResumeCodex: "复制 Codex Resume",
+    copyResumeAgy: "复制 AGY 继续命令",
+    copyResumeCodebuddy: "复制 CodeBuddy 继续命令",
+    copyResumeClaude: "复制 Claude Code 继续命令",
+    copied: "已复制",
+    you: "你",
+    assistant: "助手",
+    sessionsCount: (n) => `${n} 个会话`,
+    updatingIndex: "正在后台更新索引",
+    clearSearch: "清空搜索",
+    shortcutHint: "Alt+Shift+K",
+    indexErrorPrefix: "索引异常：",
+  },
+  en: {
+    eyebrow: "LOCAL CONVERSATION INDEX",
+    title: "History Search",
+    subtitle: "Search Codex, Antigravity, CodeBuddy, and Claude Code conversations and jump straight in.",
+    searchPlaceholder: "Search prompts, errors, SQL, filenames…",
+    reindex: "Reindex",
+    indexing: "Indexing…",
+    loadingStatus: "Loading index…",
+    searching: "Searching…",
+    searchFailed: "Search failed. Please retry.",
+    emptyResults: "No matching conversations found. Try a shorter keyword.",
+    loadMore: "Load more",
+    allSources: "All",
+    openSession: "Open",
+    openInHost: "Open Thread",
+    backToResults: "Back",
+    copyLink: "Copy Link",
+    copyDeepLink: "Copy Deep Link",
+    copyId: "Copy Session ID",
+    copyResumeCodex: "Copy Codex Resume",
+    copyResumeAgy: "Copy AGY Command",
+    copyResumeCodebuddy: "Copy CodeBuddy Command",
+    copyResumeClaude: "Copy Claude Command",
+    copied: "Copied",
+    you: "You",
+    assistant: "Assistant",
+    sessionsCount: (n) => `${n} sessions`,
+    updatingIndex: "Updating index",
+    clearSearch: "Clear search",
+    shortcutHint: "Alt+Shift+K",
+    indexErrorPrefix: "Index error: ",
+  },
+};
+
+export const SOURCE_LABELS = {
+  codex: "Codex",
+  antigravity: "Antigravity",
+  codebuddy: "CodeBuddy",
+  "claude-code": "Claude Code",
+};
+
+export function resolveLocale(raw) {
+  return typeof raw === "string" && raw.toLowerCase().startsWith("zh") ? "zh-CN" : "en";
+}
+
+export function getCopy(locale) {
+  return MESSAGES[resolveLocale(locale)] || MESSAGES.en;
+}
